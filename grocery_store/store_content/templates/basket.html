@@ -1,0 +1,23 @@
+{% extends "master.html" %}
+
+{% block content %}
+<h1>My Basket</h1>
+
+{% if basket %}
+    <ul>
+        {% for item in basket.items.all %}
+            <li>
+                {{ item.product.name }}
+                × {{ item.quantity }}
+                — ${{ item.product.price }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <p>Status: {{ basket.status }}</p>
+{% else %}
+    <p>Your basket is empty.</p>
+{% endif %}
+{% endblock content %}
+
+

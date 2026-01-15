@@ -1,0 +1,32 @@
+{% extends "master.html" %}
+
+{% block content %}
+<h1>Products</h1>
+{% if user.is_staff %}
+    <a class="btn btn-sm btn-success mb-3" href="{% url 'store_content:product_add' %}">
+        Add New Product
+    </a>
+{% endif %}
+{% for product in products %}
+  <div class="mb-2">
+    {{ product.name }} - ${{ product.price }}
+    {% comment %} {% if user.is_authenticated %} {% endcomment %}
+    <a
+      class="btn btn-sm btn-primary"
+      href="{% url 'store_content:add_to_basket' product.id %}"
+    >
+      Add to Basket
+    </a>
+    {% comment %} {% endif %} {% endcomment %}
+  </div>
+  {% if user.is_staff %}
+    <a
+      class="btn btn-sm btn-secondary mb-3"
+      href="{% url 'store_content:product_update' product.id %}"
+    >
+      Edit Product
+    </a>
+  {% endif %}
+{% endfor %}
+
+{% endblock %}

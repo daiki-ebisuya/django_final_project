@@ -1,0 +1,14 @@
+{% extends "master.html" %}
+{% block content %}
+
+
+    <h1>Login</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Login</button>
+
+        <button type="button" class="btn btn-secondary" onclick="location.href='{% url 'store_content:register' %}'">Sign Up</button>
+    </form>
+{% endblock content %} 

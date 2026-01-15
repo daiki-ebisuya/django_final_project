@@ -1,0 +1,9 @@
+{% extends "master.html" %}
+{% block content %}
+    <main>
+      <h1>Welcome to the Grocery Store</h1>
+      <p>Your one-stop shop for all your grocery needs.</p>
+      {% if user.is_authenticated %} Logged in as {{ user.username }} {% else %}
+      Not logged in {% endif %}
+    </main>
+{% endblock content %}

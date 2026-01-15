@@ -1,0 +1,22 @@
+{% extends "master.html" %}
+
+{% block content %}
+<h1>Purchase History</h1>
+
+{% if baskets %}
+  {% for basket in baskets %}
+    <h3>Order #{{ basket.id }} ({{ basket.created_at }})</h3>
+    <ul>
+      {% for item in basket.items.all %}
+        <li>
+          {{ item.product.name }} × {{ item.quantity }}
+          — ${{ item.product.price }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+{% else %}
+  <p>No purchase history.</p>
+{% endif %}
+{% endblock content %}
+
